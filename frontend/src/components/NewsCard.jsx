@@ -1,24 +1,41 @@
+import {
+  Card,
+  CardMedia,
+  CardContent,
+  CardActions,
+  Typography,
+  Button,
+} from "@mui/material";
+
 export function NewsCard({ article }) {
+  console.log("Rendering NewsCard with article:", article); // Debugging line to check the article prop
   return (
-    <div style={{
-      border: "1px solid #ddd",
-      borderRadius: "10px",
-      padding: "15px",
-      background: "#fff"
-    }}>
-      <img
-        src={article.image}
-        alt="news"
-        style={{ width: "100%", borderRadius: "10px" }}
-      />
+    <Card sx={{ height: "100%", display: "flex", flexDirection: "column", backgroundColor: "#1f2937", color: "#f8fafc" }}>
+      {article.urlToImage && (
+        <CardMedia component="img" height="180" image={article.urlToImage} alt={article.title} />
+      )}
 
-      <h3>{article.title}</h3>
+      <CardContent sx={{ flex: 1 }}>
+        <Typography variant="h6" component="h2" gutterBottom sx={{ color: "#f8fafc" }}>
+          {article.title}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {article.description}
+        </Typography>
+      </CardContent>
 
-      <p>{article.description}</p>
-
-      <a href={article.url} target="_blank">
-        Read More →
-      </a>
-    </div>
+      <CardActions>
+        <Button
+          size="small"
+          component="a"
+          href={article.url}
+          target="_blank"
+          rel="noreferrer"
+          sx={{ color: "#38bdf8" }}
+        >
+          Read More
+        </Button>
+      </CardActions>
+    </Card>
   );
 }
